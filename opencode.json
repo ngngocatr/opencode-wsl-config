@@ -1,0 +1,40 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "vilao/chib/deepseek-v4.1-flash",
+  "autoupdate": false,
+  "default_agent": "chat",
+  "lsp": false,
+  "plugin": [
+    "file://{env:HOME}/.config/opencode/plugins/opencode-vilao-provider/dist/server.js",
+    ["opencode-headroom", { "verbose": true, "real_time": true }],
+    "opencode-antigravity-auth"
+  ],
+  "mcp": {
+    "codegraph": { "type": "local", "command": ["codegraph", "serve", "--mcp"], "enabled": false },
+    "github": {
+      "type": "remote",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "enabled": false,
+      "oauth": false,
+      "headers": {
+        "Authorization": "Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}",
+        "X-MCP-Toolsets": "context,repos,issues,pull_requests,users"
+      }
+    }
+  },
+  "provider": {
+    "openai": {},
+    "vilao": {},
+    "google": { "npm": "@ai-sdk/google" },
+    "kirobot_claude": {
+      "name": "KiroBot (Claude)",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": { "apiKey": "{env:KIROBOT_CLAUDE_API_KEY}", "baseURL": "https://api.xpiki.com/v1" }
+    },
+    "kirobot_gpt": {
+      "name": "KiroBot (GPT)",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": { "apiKey": "{env:KIROBOT_GPT_API_KEY}", "baseURL": "https://api.xpiki.com/v1" }
+    }
+  }
+}

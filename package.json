@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "dependencies": {
+    "opencode-antigravity-auth": "1.6.0",
+    "opencode-headroom": "^0.1.0",
+    "opencode-subagent-control": "^1.0.3"
+  }
+}
